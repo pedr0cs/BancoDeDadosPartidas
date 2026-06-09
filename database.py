@@ -1,6 +1,24 @@
 import sqlite3
 from datetime import datetime
 
+_FORMATOS_DATA = (
+    "%d/%m/%Y %H:%M",
+    "%Y-%m-%d %H:%M:%S",
+    "%Y-%m-%d %H:%M",
+)
+
+
+def _parse_data_partida(data_str):
+    if not data_str:
+        return datetime.min
+    for formato in _FORMATOS_DATA:
+        try:
+            return datetime.strptime(data_str, formato)
+        except ValueError:
+            continue
+    return datetime.min
+
+
 def obter_conexao():
     conexao = sqlite3.connect("partidas.db")
     return conexao
@@ -42,11 +60,16 @@ def listar_partidas():
     conexao = obter_conexao()
     cursor = conexao.cursor()
     #seleciona tudo da tabela historico
-    cursor.execute("SELECT * FROM historico ORDER BY data DESC")
-    partidas = cursor.fetchall() #pega os resultados encontrados
+    cursor.execute("SELECT * FROM historico")
+    partidas = cursor.fetchall()
+    partidas.sort(
+        key=lambda p: (_parse_data_partida(p[3]), p[0]),
+        reverse=True,
+    )
     conexao.close()
     print("\n=== HISTÓRICO DE PARTIDAS ===")
     #mostra cada linha
     for linha in partidas:
         print(f"Herói: {linha[1]} | Resultado: {linha[2]} | Data: {linha[3]}")
         print("-" * 40)
+    return partidas

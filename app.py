@@ -2,11 +2,11 @@ import tkinter as tk
 from tkinter import ttk, messagebox, scrolledtext
 from database import criar_tabela, salvar_partida, listar_partidas
 
-#função para atualizar o campo de histórico
+#atualizar o campo de histórico
 def atualizar_historico():
     historico_text.config(state='normal')
     historico_text.delete(1.0, tk.END)
-    partidas = obter_partidas()
+    partidas = listar_partidas()
     if not partidas:
         historico_text.insert(tk.END, "Nenhuma partida salva ainda.\n", "label")
     else:
@@ -22,18 +22,6 @@ def atualizar_historico():
             historico_text.insert(tk.END, "\n")
             historico_text.insert(tk.END, "-" * 50 + "\n", "sep")
     historico_text.config(state='disabled')
-
-#função para obter partidas
-def obter_partidas():
-    #imprime a lista de partidas
-    #conecta ao banco de dados
-    import sqlite3
-    conexao = sqlite3.connect("partidas.db")
-    cursor = conexao.cursor()
-    cursor.execute("SELECT * FROM historico ORDER BY data DESC")
-    partidas = cursor.fetchall()
-    conexao.close()
-    return partidas
 
 def on_salvar():
     heroi = entry_agente.get().strip()
@@ -53,7 +41,7 @@ def on_salvar():
 #janela
 root = tk.Tk()
 root.title("Gerenciador de Partidas")
-root.configure(bg="#1e1e1e") # Fundo escuro igual VS Code
+root.configure(bg="#000000")
 
 criar_tabela()
 
@@ -64,26 +52,26 @@ fonte_inputs = ("Segoe UI", 10)
 
 style = ttk.Style()
 style.theme_use("default")
-style.configure("TLabel", background="#1e1e1e", foreground="#d4d4d4", font=("Segoe UI", 10, "bold"))
+style.configure("TLabel", background="#000000", foreground="#ffffff", font=("Segoe UI", 10, "bold"))
 style.configure(
-    "TButton", 
-    background="#0e639c", 
-    foreground="#ffffff", 
+    "TButton",
+    background="#0e639c",
+    foreground="#ffffff",
     font=("Segoe UI", 10, "bold"),
     borderwidth=0,
     focuscolor="none")
 style.map(
-    "TButton", 
+    "TButton",
     background=[("active", "#1177bb")],
-    foreground=[("active", "#ffffff")]
+    foreground=[("active", "#ffffff")],
 )
 style.configure(
-    "TEntry", 
-    fieldbackground="#3c3c3c", 
-    foreground="#ce9178",
-    insertcolor="#d4d4d4",
+    "TEntry",
+    fieldbackground="#000000",
+    foreground="#ffffff",
+    insertcolor="#ffffff",
     borderwidth=1,
-    relief="solid"
+    relief="solid",
 )
 
 # inicio 
@@ -107,24 +95,26 @@ label_historico = ttk.Label(root, text="Histórico de Partidas:")
 label_historico.grid(row=5, column=0, padx=15, pady=(10, 5), sticky='w')
 
 historico_text = tk.Text(
-    root, 
-    wrap=tk.WORD, 
-    bg="#1e1e1e",
-    fg="#d4d4d4",
-    insertbackground="#d4d4d4",
-    font=("Consolas", 10), 
-    bd=1, 
-    relief="solid",
+    root,
+    wrap=tk.WORD,
+    bg="#000000",
+    fg="#ffffff",
+    insertbackground="#ffffff",
+    font=("Consolas", 10),
+    bd=0,
+    relief="flat",
     height=12,
     highlightthickness=1,
-    highlightbackground="#3c3c3c",
-    highlightcolor="#3c3c3c",
+    highlightbackground="#6fc3df",
+    highlightcolor="#f38518",
+    selectbackground="#008000",
+    selectforeground="#ffffff",
 )
-historico_text.tag_configure("label", foreground="#569cd6")
-historico_text.tag_configure("heroi", foreground="#ce9178")
+historico_text.tag_configure("label", foreground="#1aebff")
+historico_text.tag_configure("heroi", foreground="#fc6a67")
 historico_text.tag_configure("resultado", foreground="#dcdcaa")
-historico_text.tag_configure("data", foreground="#9cdcfe")
-historico_text.tag_configure("sep", foreground="#505050")
+historico_text.tag_configure("data", foreground="#3dc9b0")
+historico_text.tag_configure("sep", foreground="#638f0e")
 historico_text.grid(row=6, column=0, padx=15, pady=(0, 20), sticky='nsew')
 
 # Permitir que o campo de texto expanda com a janela
