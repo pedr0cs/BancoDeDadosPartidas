@@ -1,4 +1,5 @@
 import sqlite3
+from datetime import datetime
 
 def obter_conexao():
     conexao = sqlite3.connect("partidas.db")
@@ -26,12 +27,13 @@ def criar_tabela():
 def salvar_partida(heroi, resultado):
     conexao = obter_conexao()
     cursor = conexao.cursor()
+    data_atual = datetime.now().strftime("%d/%m/%Y %H:%M")
     #coloca os dados na tabela
     #values sao placeholders, protegem os dados contra ataques de SQL injection
     cursor.execute("""
-        INSERT INTO historico (heroi, resultado) VALUES (?, ?)
-    """, (heroi, resultado))
-    conexao.commit()
+        INSERT INTO historico (heroi, resultado, data) VALUES (?, ?, ?)
+    """, (heroi, resultado, data_atual))
+    conexao.commit()    
     conexao.close()
     print(f"Olá {heroi}, sua partida foi salva com sucesso!")
 
@@ -46,5 +48,5 @@ def listar_partidas():
     print("\n=== HISTÓRICO DE PARTIDAS ===")
     #mostra cada linha
     for linha in partidas:
-        print(f"ID: {linha[0]} | Herói: {linha[1]} | Resultado: {linha[2]} | Data: {linha[3]}")
+        print(f"Herói: {linha[1]} | Resultado: {linha[2]} | Data: {linha[3]}")
         print("-" * 40)
