@@ -1,17 +1,18 @@
-import tkinter as tk
-from tkinter import ttk, messagebox, scrolledtext
-from database import criar_tabela, salvar_partida, listar_partidas
+import tkinter as tk #biblioteca para botoes
+from tkinter import ttk, messagebox, scrolledtext #alertas e scrollbar
+from database import criar_tabela, salvar_partida, listar_partidas #funcoes do arquivo
 
 #atualizar o campo de histórico
 def atualizar_historico():
-    historico_text.config(state='normal')
+    historico_text.config(state='normal') #libera o historico
     historico_text.delete(1.0, tk.END)
     partidas = listar_partidas()
     if not partidas:
         historico_text.insert(tk.END, "Nenhuma partida salva ainda.\n", "label")
     else:
         for partida in partidas:
-            historico_text.insert(tk.END, "Herói: ", "label")
+            #designando as cores para cada palavra
+            historico_text.insert(tk.END, "Herói: ", "label") 
             historico_text.insert(tk.END, partida[1], "heroi")
             historico_text.insert(tk.END, " | ", "sep")
             historico_text.insert(tk.END, "Resultado: ", "label")
@@ -21,7 +22,7 @@ def atualizar_historico():
             historico_text.insert(tk.END, partida[3], "data")
             historico_text.insert(tk.END, "\n")
             historico_text.insert(tk.END, "-" * 50 + "\n", "sep")
-    historico_text.config(state='disabled')
+    historico_text.config(state='disabled') #tranca o historico novamente
 
 def on_salvar():
     heroi = entry_agente.get().strip()
